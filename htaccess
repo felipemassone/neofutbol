@@ -1,0 +1,14 @@
+DirectoryIndex inicio.php index.php
+RewriteEngine On
+
+# 1. FORZAR HTTPS (El candadito verde)
+# Si alguien entra por http, lo manda a https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. ELIMINAR LA EXTENSIÓN .PHP (URLs Amigables)
+# Si alguien pide /algo, el servidor busca /algo.php internamente
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [NC,L]
+ErrorDocument 404 /404.php
